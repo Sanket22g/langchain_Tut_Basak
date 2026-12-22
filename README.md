@@ -74,7 +74,7 @@ GROQ_API_KEY=your_groq_api_key_here
 
 ## Built By
 
-**Built by [Sanket22g](https://github.com/Sanket22g)**
+**Built by [Sanket22g](https://github.com/Sanket22g) — thanks to Basak**
 
 - **Language & Package Manager:** Python 3.12+ & `uv`
 - **Framework:** LangChain (`langchain`, `langchain-core`, `langchain-groq`)
