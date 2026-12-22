@@ -25,11 +25,11 @@ A beginner-friendly Python tutorial project demonstrating how to send chat reque
 
 ![LangGraph Overview](assets/langgraph_diagram.png)
 
-- **State (`ArticleState`)** — shared data passed between steps in the workflow.
+- **State** — shared data (such as `messages`, `prompt`, `context`) passed between steps.
 - **Nodes (`llm`, `action`)** — Python functions that do the work (calling an LLM, running checks, or performing actions).
 - **Edges (`decide sequence`)** — normal or conditional connections that control which node runs next (including loops).
 
-### Article Workflow Example (`langgraph_example.py`)
+### Article Workflow Example (`langgraph_article.py`)
 
 ![LangGraph Article Workflow](assets/langgraph_article_workflow.png)
 
@@ -53,8 +53,11 @@ Uses a `while True:` loop so you can chat continuously (type `exit` or `quit` to
 2. Streams the reply from `llm.stream(messages)` while collecting the full text.
 3. Appends the assistant's reply as an `AIMessage` to `messages` so the model remembers earlier turns in the conversation.
 
-### 4. LangGraph Article Workflow (`langgraph_example.py`)
-Takes a topic from the user and runs a `StateGraph` across four nodes (`research`, `outline`, `write_article`, `check_copyright`). A conditional edge (`route_after_copyright`) loops back to `write_article` if a copyright concern is found (up to 3 revisions) or finishes at `END`.
+### 4. Simple LangGraph Chat (`langgraph_example.py`)
+Builds a `StateGraph` with two nodes (`llm` and `action`) connected by edges (`START -> llm -> action -> END`) using `ChatState` (`messages` with `SystemMessage` and `HumanMessage`).
+
+### 5. LangGraph Article Workflow (`langgraph_article.py`)
+Takes a topic `prompt`, gathers research into `context`, builds an `outline`, writes the `article`, and checks copyright. A conditional edge (`decide_next`) loops back to `write_article` if a copyright issue is found or finishes at `END`.
 
 ---
 
@@ -90,9 +93,13 @@ GROQ_API_KEY=your_groq_api_key_here
   ```powershell
   uv run while_use.py
   ```
-- **LangGraph article workflow (`StateGraph` + conditional edge):**
+- **Simple LangGraph chat (`llm` + `action` nodes):**
   ```powershell
   uv run langgraph_example.py
+  ```
+- **LangGraph article workflow (`StateGraph` + conditional edge):**
+  ```powershell
+  uv run langgraph_article.py
   ```
 
 ---
